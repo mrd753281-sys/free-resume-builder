@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ data.get('name', 'My Resume') }} - Resume</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            background: #eaf0f8;
+            font-family: Arial, sans-serif;
+            color: #263449;
+        }
+
+        .resume-container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 45px;
+            background: white;
+            min-height: 900px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+            border-radius: 8px;
+        }
+
+        .resume-header {
+            border-bottom: 3px solid #174b91;
+            padding-bottom: 22px;
+            margin-bottom: 25px;
+        }
+
+        .resume-header h1 {
+            color: #174b91;
+            font-size: 34px;
+            margin: 0 0 10px;
+        }
+
+        .job-title {
+            color: #52647c;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .contact-info {
+            color: #52647c;
+            line-height: 1.8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-size: 18px;
+            color: #174b91;
+            text-transform: uppercase;
+            border-bottom: 1px solid #dce5f0;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+
+        .section p {
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            margin: 0;
+        }
+
+        .download-btn, .back-btn {
+            display: inline-block;
+            padding: 13px 22px;
+            margin: 20px 5px 0;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .download-btn {
+            background: #174b91;
+            color: white;
+        }
+
+        .back-btn {
+            background: #dce8f8;
+            color: #174b91;
+        }
+
+        .actions {
+            text-align: center;
+            max-width: 850px;
+            margin: auto;
+        }
+
+        /* Modern Template */
+        .template-modern .resume-header {
+            background: #174b91;
+            color: white;
+            padding: 28px;
+            border-radius: 5px;
+        }
+
+        .template-modern .resume-header h1,
+        .template-modern .job-title,
+        .template-modern .contact-info {
+            color: white;
+        }
+
+        .template-modern .resume-header {
+            border-bottom: none;
+        }
+
+        /* Minimal Template */
+        .template-minimal .resume-header {
+            border-bottom: 1px solid #777;
+        }
+
+        .template-minimal .resume-header h1,
+        .template-minimal .section h2 {
+            color: #333;
+        }
+
+        .template-minimal .section h2 {
+            text-transform: none;
+        }
+
+        /* Corporate Template */
+        .template-corporate .resume-header h1,
+        .template-corporate .section h2 {
+            color: #173b32;
+        }
+
+        .template-corporate .resume-header {
+            border-color: #173b32;
+        }
+
+        /* Creative Template */
+        .template-creative .resume-header h1,
+        .template-creative .section h2 {
+            color: #7541a6;
+        }
+
+        .template-creative .resume-header {
+            border-color: #7541a6;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .resume-container {
+                padding: 22px 17px;
+                min-height: auto;
+            }
+
+            .resume-header h1 {
+                font-size: 27px;
+            }
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+
+            .resume-container {
+                max-width: 100%;
+                box-shadow: none;
+                border-radius: 0;
+                padding: 25px;
+                min-height: auto;
+            }
+
+            .actions {
+                display: none;
+            }
+
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="resume-container template-{{ data.get('template', 'Classic')|lower }}">
+
+    <div class="resume-header">
+
+        <h1>{{ data.get('name', '') }}</h1>
+
+        {% if data.get('job_title') %}
+            <div class="job-title">
+                {{ data.get('job_title') }}
+            </div>
+        {% endif %}
+
+        <div class="contact-info">
+
+            {% if data.get('email') %}
+                {{ data.get('email') }}
+            {% endif %}
+
+            {% if data.get('phone') %}
+                | {{ data.get('phone') }}
+            {% endif %}
+
+            <br>
+
+            {% if data.get('address') %}
+                {{ data.get('address') }}
+            {% endif %}
+
+            {% if data.get('city') %}
+                , {{ data.get('city') }}
+            {% endif %}
+
+            {% if data.get('state') %}
+                , {{ data.get('state') }}
+            {% endif %}
+
+            {% if data.get('pin_code') %}
+                - {{ data.get('pin_code') }}
+            {% endif %}
+
+            {% if data.get('linkedin') %}
+                <br>
+                LinkedIn: {{ data.get('linkedin') }}
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    {% if data.get('summary') %}
+    <div class="section">
+        <h2>Professional Summary</h2>
+        <p>{{ data.get('summary') }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if data.get('Objective') %}
+    <div class="section">
+        <h2>Career Objective</h2>
+        <p>{{ data.get('Objective') }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if data.get('education') %}
+    <div class="section">
+        <h2>Education</h2>
+        <p>{{ data.get('education') }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if data.get('skills') %}
+    <div class="section">
+        <h2>Skills</h2>
+        <p>{{ data.get('skills') }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if data.get('experience') %}
+    <div class="section">
+        <h2>Work Experience</h2>
+        <p>{{ data.get('experience') }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if data.get('project') %}
+    <div class="section">
+        <h2>Projects</h2>
+        <p>{{ data.get('project') }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if data.get('languages') %}
+    <div class="section">
+        <h2>Languages</h2>
+        <p>{{ data.get('languages') }}</p>
+    </div>
+    {% endif %}
+
+</div>
+
+
+<div class="actions">
+
+    <button class="download-btn" onclick="window.print()">
+        Download Resume PDF
+    </button>
+
+    <a href="{{ url_for('home') }}" class="back-btn">
+        ← Edit Resume
+    </a>
+
+</div>
+
+</body>
+</html>
